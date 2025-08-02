@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #f0e6ff 0%, #e0ffe9 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #22223b;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.bg-shape {
+    position: fixed;
+    top: -150px;
+    left: -100px;
+    width: 690px;
+    height: 540px;
+    z-index: 0;
+    background: radial-gradient(circle, #a1c4fd 0%, #c2e9fb 100%);
+    opacity: 0.6;
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #2547fd 70%, #65e2bb 100%);
+    padding: 24px 0 24px 2rem;
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px 0 rgba(96,169,255,0.13);
+}
+.navbar-brand {
+    color: #fff;
+}
+
+main {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+footer {
+    text-align: center;
+    padding: 18px 0;
+    background: #e3eafe;
+    color: #507da9;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 30px;
+}
+
+.form-card {
+    margin: 70px auto 0 auto;
+    padding: 2.4rem 2rem 2rem 2rem;
+    max-width: 480px;
+    width: 98vw;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(65, 79, 239, .12), 0 1.5px 8px 0 rgba(60, 95, 253, .08);
+    position: relative;
+    z-index: 1;
+}
+
+h2 {
+    text-align: center;
+    color: #2544fd;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.6px;
+    margin-top: 0;
+}
+
+.highlight {
+    background: linear-gradient(90deg, #65e2bb 0%, #2547fd 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.form-label {
+    color: #1b2c77;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+
+.form-control,
+textarea,
+input[type="file"] {
+    border-radius: 6.5px;
+    border: 1.5px solid #e0e9fa;
+    padding: 13px 13px;
+    font-size: 1.05rem;
+    width: 100%;
+    margin-top: 4px;
+    background: #f9fcfd;
+    margin-bottom: 10px;
+    transition: border-color 0.18s;
+}
+.form-control:focus,
+textarea:focus,
+input[type="file"]:focus {
+    border-color: #2547fd;
+    outline: none;
+}
+
+.form-text {
+    color: #9396a5;
+    font-size: 0.98rem;
+    padding-bottom: 7px;
+}
+
+/* Gradient Button */
+.btn-gradient {
+    background: linear-gradient(90deg, #2547fd 60%, #65e2bb 100%);
+    color: #fff;
+    padding: 13px;
+    font-size: 1.15rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 19px;
+    cursor: pointer;
+    transition: background .22s, box-shadow .25s;
+    box-shadow: 0 3.5px 16px 0 rgba(65, 79, 239, 0.08);
+    letter-spacing: 0.7px;
+}
+.btn-gradient:hover,
+.btn-gradient:focus {
+    background: linear-gradient(87deg, #65e2bb 18%, #2547fd 95%);
+    box-shadow: 0 2px 28px 0 rgba(65, 79, 239, 0.15);
+}
+
+.btn-gradient-outline {
+    margin-top: 24px;
+    display: block;
+    width: 100%;
+    border: 2px solid #2547fd;
+    color: #2547fd;
+    background: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 1.11rem;
+    transition: background .19s, color .19s, border-color .19s;
+}
+.btn-gradient-outline:hover {
+    background: #2547fd;
+    color: #fff;
+    border-color: #65e2bb;
+}
+
+.results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+}
+.results-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafe;
+    border-radius: 7px;
+    padding: 15px 18px;
+    margin-bottom: 9px;
+    font-size: 1.09rem;
+    font-weight: 500;
+}
+.badge {
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 1.03rem;
+    font-weight: 700;
+    box-shadow: 0 1.5px 10px 0 rgba(65, 79, 239, .06);
+}
+.badge-main { background: linear-gradient(90deg, #2547fd 60%, #65e2bb 100%); color: #fff; }
+.badge-skill { background: #43e478; color: #fff; }
+.badge-exp { background: #ffe66d; color: #5d5104; }
+.badge-edu { background: #b7fffa; color: #154f7b; }
+
+a {
+    color: #2547fd;
+    text-decoration: none;
+    font-weight: 600;
+}
+a:hover { color: #65e2bb; }
+
+@media (max-width: 700px) {
+    .form-card { padding: 1.15rem 0.4rem 1.17rem 0.4rem; max-width: 97vw;}
+    h2 { font-size: 1.35rem; }
+    .navbar { padding: 18px 0 18px 1rem; font-size: 1.1rem;}
+}

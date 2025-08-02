@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-4 fw-bold text-primary">AI Resume Analyzer</h1>
+                <p class="lead text-muted">Get AI-powered insights to optimize your resume and land your dream job</p>
+            </div>
+
+            <!-- Main Form -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data" novalidate id="resumeForm">
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            <label for="resume" class="form-label fw-semibold">📄 Upload Your Resume</label>
+                            {{ form.resume(class_="form-control form-control-lg", id="resume") }}
+                            <div class="form-text">Supported formats: PDF, DOCX (Max 5MB)</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="job_description" class="form-label fw-semibold">💼 Job Description</label>
+                            {{ form.job_description(class_="form-control", rows="5", id="job_description", placeholder="Paste the complete job description here...") }}
+                            <div class="form-text">The more details you provide, the better the analysis</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100" id="analyzeBtn">
+                            <span class="btn-text">🚀 Analyze My Resume</span>
+                            <span class="btn-loading d-none">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Analyzing...
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="mt-5">
+                <h4 class="text-center mb-4">What You'll Get</h4>
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="text-center p-3 h-100 border rounded bg-light">
+                            <div class="fs-2 mb-2">🎯</div>
+                            <div class="fw-semibold">ATS Score</div>
+                            <small class="text-muted">Compatibility check</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="text-center p-3 h-100 border rounded bg-light">
+                            <div class="fs-2 mb-2">🔑</div>
+                            <div class="fw-semibold">Keywords</div>
+                            <small class="text-muted">Missing terms</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="text-center p-3 h-100 border rounded bg-light">
+                            <div class="fs-2 mb-2">🤖</div>
+                            <div class="fw-semibold">AI Insights</div>
+                            <small class="text-muted">Smart suggestions</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="text-center p-3 h-100 border rounded bg-light">
+                            <div class="fs-2 mb-2">📊</div>
+                            <div class="fw-semibold">Skills Gap</div>
+                            <small class="text-muted">What's missing</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('resumeForm').addEventListener('submit', function() {
+    const btnText = document.querySelector('.btn-text');
+    const btnLoading = document.querySelector('.btn-loading');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    
+    btnText.classList.add('d-none');
+    btnLoading.classList.remove('d-none');
+    analyzeBtn.disabled = true;
+});
+</script>
+
+<style>
+.container {
+    max-width: 900px;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+    transition: transform 0.2s ease;
+}
+
+.bg-light:hover {
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

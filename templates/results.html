@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">Resume Analysis Results</h2>
+        <p class="text-muted">Your career optimization summary</p>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-3">
+                    <div class="h3 fw-bold text-primary mb-2">Overall Match: {{ (results['overall_score'] * 100)|round(1) }}%</div>
+                    <div class="d-flex justify-content-center flex-wrap gap-3">
+                        <span class="badge bg-info">🤖 ATS: {{ (results['ats_score'] * 100)|round(1) }}%</span>
+                        <span class="badge bg-success">💪 Skills: {{ (results['skills_score'] * 100)|round(1) }}%</span>
+                        <span class="badge bg-warning text-dark">📈 Experience: {{ (results['experience_score'] * 100)|round(1) }}%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Insights (Simplified) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Resume Strength</span>
+                            <span>
+                                {% if results['overall_score'] >= 0.7 %}✅ Excellent match
+                                {% elif results['overall_score'] >= 0.5 %}⚠️ Good foundation
+                                {% else %}❌ Needs optimization{% endif %}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>ATS Readiness</span>
+                            <span>
+                                {% if results['ats_score'] >= 0.7 %}✅ Will pass most ATS
+                                {% elif results['ats_score'] >= 0.5 %}⚠️ May face challenges
+                                {% else %}❌ Likely filtered out{% endif %}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Experience Level</span>
+                            <span>
+                                {% if results['experience_match'] %}✅ Meets requirements{% else %}⚠️ Below required level{% endif %}
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Missing Skills (Simplified) -->
+    {% if results['missing_skills'] %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3">
+                    <h6 class="mb-2">Missing Critical Skills</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in results['missing_skills'][:8] %}
+                            <span class="badge bg-warning text-dark">{{ skill }}</span>
+                        {% endfor %}
+                        {% if results['missing_skills']|length > 8 %}
+                            <span class="badge bg-secondary">+{{ results['missing_skills']|length - 8 }} more</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- AI-Powered Feedback Section (Simplified) -->
+    {% if ai_feedback %}
+    <div class="ai-feedback-container">
+        <h4 class="ai-section-title">🤖 AI-Powered Recommendations</h4>
+        <div class="section ai-section">
+            {% if ai_feedback.keyword_optimization.ai_suggestions %}
+                <div class="ai-content">
+                    <strong>Keyword Suggestions:</strong>
+                    <div class="ai-text">{{ ai_feedback.keyword_optimization.ai_suggestions | safe }}</div>
+                </div>
+            {% endif %}
+            {% if ai_feedback.format_analysis.basic_suggestions %}
+                <div class="ai-content">
+                    <strong>Quick Fixes:</strong>
+                    <ul>
+                        {% for suggestion in ai_feedback.format_analysis.basic_suggestions[:5] %}
+                            <li>{{ suggestion }}</li>
+                        {% endfor %}
+                        {% if ai_feedback.format_analysis.basic_suggestions|length > 5 %}
+                            <li>...and more</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            {% endif %}
+            {% if ai_feedback.improvement_suggestions %}
+                <div class="ai-content">
+                    <strong>Improvements:</strong>
+                    <div class="ai-text improvement-text">{{ ai_feedback.improvement_suggestions | safe }}</div>
+                </div>
+            {% endif %}
+            {% if ai_feedback.personalized_recommendations %}
+                <div class="ai-content">
+                    <strong>Career Advice:</strong>
+                    <div class="ai-text career-advice">{{ ai_feedback.personalized_recommendations | safe }}</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-outline-primary btn-lg">Analyze Another Resume</a>
+    </div>
+</div>
+
+<script src="/static/js/charts.js"></script>
+
+<style>
+.section {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-left: 4px solid #007bff;
+    background-color: #f8f9fa;
+}
+
+.section h3 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.missing-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.skill-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.skill-tag.missing {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.suggestion {
+    font-style: italic;
+    color: #6c757d;
+    margin-top: 1rem;
+}
+
+.experience-result {
+    font-weight: 500;
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.badge-ats {
+    background-color: #6f42c1;
+    color: white;
+}
+
+/* AI Feedback Styles */
+.ai-feedback-container {
+    margin-top: 3rem;
+    border-top: 3px solid #28a745;
+    padding-top: 2rem;
+}
+
+.ai-section-title {
+    color: #28a745;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.ai-section {
+    border-left: 4px solid #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.ai-section::before {
+    content: "🤖";
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.2rem;
+    opacity: 0.6;
+}
+
+.ai-content {
+    margin: 1rem 0;
+}
+
+.ai-content h4 {
+    color: #155724;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.ai-text {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #c3e6cb;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.improvement-text {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+    border: 1px solid #f5c6cb;
+}
+
+.career-advice {
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+    border: 1px solid #b3d9ff;
+}
+
+.keywords-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.keyword-tag {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    color: #0d47a1;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid #90caf9;
+    transition: all 0.2s ease;
+}
+
+.keyword-tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.suggestions-list ul {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #c3e6cb;
+    margin: 0;
+}
+
+.suggestions-list li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid #28a745;
+    background-color: #f8fff9;
+    padding: 0.5rem;
+    border-radius: 0 5px 5px 0;
+}
+
+.stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #c3e6cb;
+}
+
+.stats p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .ai-feedback-container {
+        margin-top: 2rem;
+    }
+    
+    .ai-section::before {
+        display: none;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .keywords-grid {
+        justify-content: center;
+    }
+}
+</style>
+{% endblock %}
